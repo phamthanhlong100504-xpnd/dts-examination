@@ -33,7 +33,7 @@ class ExamVersionWorkflowTest {
     private static final UUID RULE_ID = new UUID(0, 4);
     private static final UUID CRITERIA_ID = new UUID(0, 5);
     private static final Instant START = Instant.parse("2026-11-01T00:00:00Z");
-    private static final Instant END = Instant.parse("2026-11-30T00:00:00Z");
+    private static final Instant END = Instant.parse("2027-02-28T00:00:00Z");
     private static final String BANK = "dts-2026-600-v1";
     private final ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
     private ExamVersionRepository versions;

@@ -171,8 +171,8 @@ public class ExamVersionServiceImpl implements ExamVersionService {
         if (version.getContentId() == null || version.getExamStructureId() == null || version.getExamRuleId() == null) {
             throw bad("contentId, examStructureId and examRuleId are required");
         }
-        if ("PRACTICE".equals(version.getExamType()) && !Set.of("CHAPTER", "LEARNING_PROGRAM").contains(version.getContentType())) {
-            throw bad("PRACTICE retains CHAPTER or LEARNING_PROGRAM source contracts");
+        if ("PRACTICE".equals(version.getExamType()) && !"CHAPTER".equals(version.getContentType())) {
+            throw bad("PRACTICE retains CHAPTER source contract");
         }
         // Stable lock order: parent -> version -> structure -> rule -> criteria.
         ExamStructure structure = structures.findByIdForUpdate(version.getExamStructureId())
