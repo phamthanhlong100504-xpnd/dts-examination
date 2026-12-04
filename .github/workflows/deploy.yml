@@ -1,8 +1,7 @@
-name: Decommission Examination Container
+name: Build & Deploy (Disabled - Decommissioned)
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   stop-and-remove:
